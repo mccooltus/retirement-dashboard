@@ -594,19 +594,23 @@ now.toLocaleTimeString("en-US", {
     second: "2-digit",
     hour12: true
 });
-    
+    document.getElementById("tripDay").textContent =
+    now.toLocaleDateString("en-US", {
+        weekday: "long",
+        timeZone: "America/New_York"
+    });
 
     document.getElementById("tripDate").textContent =
         now.toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
             year: "numeric",
-            timeZone: trip.timeZone
+            timeZone: "America/New_York"
         });
 
     document.getElementById("tripTime").textContent =
     now.toLocaleTimeString("en-US", {
-        timeZone: trip.timeZone
+        timeZone: "America/New_York"
     });
     }
 
