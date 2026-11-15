@@ -729,7 +729,7 @@ async function updateTripSunriseSunset() {
 
 }
 // =====================================
-// Auckland Weather
+// Philadelphia Weather
 // =====================================
 
 function getWeatherIcon(weatherCode) {
@@ -779,11 +779,11 @@ async function updateAucklandWeather() {
 
         const url =
             "https://api.open-meteo.com/v1/forecast" +
-            "?latitude=-36.8485" +
-            "&longitude=174.7633" +
+            "?latitude=39.9526" +
+            "&longitude=-75.1652" +
             "&daily=weather_code,temperature_2m_max,temperature_2m_min" +
             "&temperature_unit=fahrenheit" +
-            "&timezone=Pacific%2FAuckland" +
+            "&timezone=America%2FNew_York" +
             "&forecast_days=7";
 
         const response = await fetch(url);
