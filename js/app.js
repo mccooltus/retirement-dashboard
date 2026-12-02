@@ -859,6 +859,66 @@ async function updateAucklandWeather() {
     }
 }
 
+
+// ====================================
+// 5K RACE CALENDAR
+// ====================================
+
+const raceCalendarData = [
+    {
+        name: "Red Nose Run",
+        date: "2026-12-05",
+        time: "13:00",
+        location: "Del Mar, CA",
+        distance: "5K"
+    }
+];
+
+function updateRaceCalendar() {
+    const raceContainer = document.getElementById("raceCalendar");
+
+    if (!raceContainer) return;
+
+    const now = new Date();
+
+    const upcomingRaces = raceCalendarData
+        .filter(race => new Date(`${race.date}T${race.time}:00`) >= now)
+        .sort((a, b) =>
+            new Date(`${a.date}T${a.time}:00`) -
+            new Date(`${b.date}T${b.time}:00`)
+        );
+
+    if (upcomingRaces.length === 0) {
+        raceContainer.textContent = "No upcoming races scheduled.";
+        return;
+    }
+
+    raceContainer.innerHTML = upcomingRaces.map(race => {
+        const raceDate = new Date(`${race.date}T${race.time}:00`);
+        const daysUntil = Math.ceil(
+            (raceDate - now) / (1000 * 60 * 60 * 24)
+        );
+
+        return `
+            <div class="race-entry">
+                <strong>${race.name}</strong><br>
+                ${race.distance} | ${race.location}<br>
+                ${raceDate.toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric"
+                })}<br>
+                Start: ${raceDate.toLocaleTimeString("en-US", {
+                    hour: "numeric",
+                    minute: "2-digit"
+                })}<br>
+                <strong>${daysUntil} DAYS UNTIL RACE</strong>
+            </div>
+        `;
+    }).join("");
+}
+
 // =====================================
 // Start Everything
 // =====================================
@@ -870,6 +930,7 @@ updateToday();
 updateNextMilestone();
 updateTripSunriseSunset();
 updateUpcomingTrips();
+updateRaceCalendar();
 updateAucklandWeather();
 
 setInterval(updateToday, 1000);
