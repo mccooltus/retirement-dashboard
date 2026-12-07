@@ -866,12 +866,13 @@ async function updateAucklandWeather() {
 
 const raceCalendarData = [
     {
-        name: "Red Nose Run",
-        date: "2026-12-05",
-        time: "13:00",
-        location: "Del Mar, CA",
+        name: "Holiday Bowl 5k",
+        date: "2026-12-28",
+        time: "07:30",
+        location: "San Diego, CA",
         distance: "5K"
     }
+    
 ];
 
 function updateRaceCalendar() {
