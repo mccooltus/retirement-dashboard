@@ -866,13 +866,40 @@ async function updateAucklandWeather() {
 
 const raceCalendarData = [
     {
+        name: "San Diego Holiday Half Marathon & 5K",
+        date: "2026-12-19",
+        time: "08:00",
+        location: "San Diego, CA",
+        distance: "5K"
+    },    
+    {
         name: "Holiday Bowl 5k",
         date: "2026-12-28",
         time: "07:30",
         location: "San Diego, CA",
         distance: "5K"
+    },
+    {
+        name: "GOVX San Diego Half Marathon & 5K",
+        date: "2027-03-21",
+        time: "07:30",
+        location: "San Diego, CA",
+        distance: "5K"
+    },
+    {
+        name: "Rothman Orthopeadics 5k",
+        date: "2027-11-20",
+        time: "11:00",
+        location: "Philadelphia, PA",
+        distance: "5K"
+    },
+    {
+        name: "Carlsbad 5000",
+        date: "2027-04-04",
+        time: "07:30",
+        location: "Carlsbad, CA",
+        distance: "5K"
     }
-    
 ];
 
 function updateRaceCalendar() {
